@@ -38,11 +38,13 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Instalar TeX Live, pandoc e fontes DejaVu
+        # Sem texlive-fonts-extra (centenas de MB): o PDF usa só DejaVu (fonts-dejavu) e
+        # Computer Modern (fonts-recommended). Testado em 07/12/2026: PDF idêntico.
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             texlive-xetex texlive-latex-extra texlive-latex-recommended \
-            texlive-fonts-extra texlive-fonts-recommended \
+            texlive-fonts-recommended \
             texlive-lang-european texlive-lang-portuguese \
             fonts-dejavu pandoc
 
